@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cloudflare TLD Pricing</title>
+<meta name="description" content="Sortable, searchable list of Cloudflare Registrar at-cost TLD prices, refreshed live in the browser. No server required." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Cloudflare TLD Pricing</h1>
+    <p class="sub">At-cost domain prices from Cloudflare Registrar — sortable, searchable, and refreshed straight from your browser.</p>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist">
+  <button class="tab active" data-view="all" role="tab" aria-selected="true">All prices <span class="badge" id="countAll">0</span></button>
+  <button class="tab" data-view="recent" role="tab" aria-selected="false">Recently updated <span class="badge" id="countRecent">0</span></button>
+  <button class="tab" data-view="new" role="tab" aria-selected="false">Newly added <span class="badge" id="countNew">0</span></button>
+  <button id="refreshBtn" class="refresh" title="Re-fetch the latest prices now">&#8635; Refresh</button>
+</nav>
+
+<main class="wrap">
+  <div class="controls">
+    <input id="search" type="search" placeholder="Filter TLDs (e.g. com, io, shop)…" autocomplete="off" />
+    <select id="sortSelect" aria-label="Sort order">
+      <option value="registration-asc">Registration: low &#8594; high</option>
+      <option value="registration-desc">Registration: high &#8594; low</option>
+      <option value="renewal-asc">Renewal: low &#8594; high</option>
+      <option value="renewal-desc">Renewal: high &#8594; low</option>
+      <option value="tld-asc">TLD: A &#8594; Z</option>
+      <option value="tld-desc">TLD: Z &#8594; A</option>
+      <option value="updatedAt-desc">Updated: newest first</option>
+      <option value="updatedAt-asc">Updated: oldest first</option>
+    </select>
+    <div class="meta" id="meta">Loading…</div>
+  </div>
+
+  <!-- ALL PRICES -->
+  <section id="view-all" class="view">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" data-key="tld">TLD <span class="arrow"></span></th>
+            <th class="sortable num" data-key="registration">Registration <span class="arrow"></span></th>
+            <th class="sortable num" data-key="renewal">Renewal <span class="arrow"></span></th>
+            <th class="sortable" data-key="updatedAt">Updated <span class="arrow"></span></th>
+          </tr>
+        </thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+      <p id="emptyAll" class="empty" hidden>No TLDs match your filter.</p>
+    </div>
+  </section>
+
+  <!-- RECENTLY UPDATED -->
+  <section id="view-recent" class="view" hidden>
+    <p class="hint">Prices the source has changed most recently, newest first.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TLD</th>
+            <th class="num">Registration</th>
+            <th class="num">Renewal</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody id="recentBody"></tbody>
+      </table>
+      <p id="emptyRecent" class="empty" hidden>No per-TLD update dates in the current data source.</p>
+    </div>
+  </section>
+
+  <!-- NEWLY ADDED -->
+  <section id="view-new" class="view" hidden>
+    <p class="hint" id="newHint">TLDs that appeared in the price feed after this snapshot was published. Detected in your browser and remembered locally — nothing is sent anywhere.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TLD</th>
+            <th class="num">Registration</th>
+            <th class="num">Renewal</th>
+            <th>First seen</th>
+          </tr>
+        </thead>
+        <tbody id="newBody"></tbody>
+      </table>
+      <p id="emptyNew" class="empty" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <p>
+    Prices are Cloudflare Registrar "at-cost" figures from a public community mirror
+    (Cloudflare does not publish an official price API). Values in USD; verify at
+    <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a>
+    before purchasing.
+  </p>
+</footer>
+
+<script src="data/prices.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
